@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's Your Collector Vibe?</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Indie+Flower&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fef8f3;
+    --surface: #fff9f0;
+    --border: #ffe4cc;
+    --accent-blue: #6366f1;
+    --accent-pink: #ec4899;
+    --accent-purple: #a855f7;
+    --accent-orange: #f97316;
+    --accent-green: #10b981;
+    --accent-yellow: #eab308;
+    --text: #1f2937;
+    --muted: #6b7280;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: linear-gradient(135deg, #fef8f3 0%, #fff1e6 50%, #ffe4cc 100%);
+    color: var(--text);
+    font-family: 'Fredoka', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+    animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+    position: relative;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--accent-yellow) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -100px;
+    right: -50px;
+    opacity: 0.3;
+    z-index: -1;
+  }
+
+  .header .tag {
+    font-family: 'Indie Flower', cursive;
+    font-size: 18px;
+    color: var(--accent-pink);
+    margin-bottom: 12px;
+    display: inline-block;
+    transform: rotate(-5deg);
+    font-weight: 400;
+  }
+
+  .header h1 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(40px, 8vw, 56px);
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-pink) 50%, var(--accent-purple) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .header p {
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 400;
+    max-width: 400px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .progress-wrap {
+    margin-bottom: 36px;
+    animation: fadeIn 0.5s ease 0.3s both;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.06);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink), var(--accent-purple));
+    border-radius: 10px;
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+  }
+
+  .question-card {
+    background: white;
+    border: 3px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 28px;
+    animation: slideUp 0.4s ease both;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.06);
+    transform-origin: center;
+  }
+
+  .question-card::before {
+    content: '';
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, var(--accent-green) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -40px;
+    right: -30px;
+    opacity: 0.2;
+    z-index: 0;
+  }
+
+  .question-number {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 12px;
+    color: var(--accent-blue);
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+
+  .question-text {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.5;
+    margin-bottom: 28px;
+    color: var(--text);
+    position: relative;
+    z-index: 1;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 20px;
+    border: 2.5px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: white;
+    color: var(--text);
+    font-family: 'Fredoka', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-pink) 100%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+  }
+
+  .option:hover {
+    transform: translateX(8px);
+    border-color: var(--accent-pink);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.2);
+  }
+
+  .option.selected {
+    border-color: var(--accent-pink);
+    background: linear-gradient(135deg, rgba(236, 72, 153, 0.1), rgba(168, 85, 247, 0.1));
+    box-shadow: 0 8px 28px rgba(236, 72, 153, 0.25);
+    transform: translateX(8px) scale(1.02);
+  }
+
+  .option-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2.5px solid var(--border);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    background: white;
+  }
+
+  .option:hover .option-dot {
+    border-color: var(--accent-pink);
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.3);
+  }
+
+  .option.selected .option-dot {
+    border-color: var(--accent-pink);
+    background: linear-gradient(135deg, var(--accent-pink), var(--accent-purple));
+    box-shadow: 0 0 16px rgba(236, 72, 153, 0.5);
+  }
+
+  .option.selected .option-dot::after {
+    content: '✓';
+    font-size: 12px;
+    color: white;
+    font-weight: 700;
+  }
+
+  .option-label { 
+    position: relative; 
+    z-index: 1;
+    flex: 1;
+  }
+
+  .nav {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    animation: fadeIn 0.4s ease 0.2s both;
+  }
+
+  .btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border: none;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .btn-ghost {
+    background: white;
+    border: 2.5px solid var(--border);
+    color: var(--muted);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.2);
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+    color: white;
+    border: none;
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.3);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 28px rgba(99, 102, 241, 0.4);
+  }
+
+  .btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .result-card {
+    background: white;
+    border: 3px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 36px;
+    text-align: center;
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    position: relative;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+
+  .result-card::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, var(--accent-orange) 0%, transparent 70%);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+    opacity: 0.15;
+    z-index: 0;
+  }
+
+  .result-card::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, var(--accent-purple) 0%, transparent 70%);
+    border-radius: 50%;
+    bottom: -80px;
+    left: -80px;
+    opacity: 0.1;
+    z-index: 0;
+  }
+
+  .result-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .result-label {
+    font-family: 'Indie Flower', cursive;
+    font-size: 18px;
+    color: var(--accent-pink);
+    margin-bottom: 8px;
+    display: inline-block;
+    font-weight: 400;
+  }
+
+  .result-name {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(36px, 7vw, 52px);
+    letter-spacing: -1px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.1;
+    background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink), var(--accent-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .result-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--muted);
+    max-width: 500px;
+    margin: 0 auto 32px;
+  }
+
+  .result-traits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 40px;
+  }
+
+  .trait {
+    padding: 10px 18px;
+    border-radius: 50px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 12px;
+    border: 2px solid;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+    background: white;
+    text-transform: uppercase;
+  }
+
+  .trait-1 { border-color: var(--accent-blue); color: var(--accent-blue); }
+  .trait-2 { border-color: var(--accent-pink); color: var(--accent-pink); }
+  .trait-3 { border-color: var(--accent-purple); color: var(--accent-purple); }
+  .trait-4 { border-color: var(--accent-green); color: var(--accent-green); }
+
+  .btn-restart {
+    padding: 14px 32px;
+    border-radius: 12px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    background: white;
+    border: 2.5px solid var(--border);
+    color: var(--text);
+    text-transform: uppercase;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  }
+
+  .btn-restart:hover {
+    border-color: var(--accent-pink);
+    color: var(--accent-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.2);
+  }
+
+  @keyframes bounceIn {
+    0% { opacity: 0; transform: scale(0.85) translateY(-30px); }
+    50% { transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.88) rotateZ(-2deg); }
+    to { opacity: 1; transform: scale(1) rotateZ(0); }
+  }
+
+  .hidden { display: none !important; }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --surface: #242424;
+      --border: #404040;
+      --text: #f5f5f5;
+      --muted: #a0a0a0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a1a 0%, #242424 50%, #2d2d2d 100%);
+    }
+
+    .question-card,
+    .option,
+    .btn-ghost,
+    .btn-restart,
+    .trait {
+      background: #2d2d2d;
+    }
+
+    .option.selected {
+      background: linear-gradient(135deg, rgba(236, 72, 153, 0.2), rgba(168, 85, 247, 0.2));
+    }
+
+    .result-card {
+      background: #2d2d2d;
+    }
+
+    .option-dot {
+      background: #2d2d2d;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <span class="tag">~ fun quiz ~</span>
+    <h1>Which NFT Project Are You?</h1>
+    <p>Quick, colorful questions to discover your collector vibe!</p>
+  </div>
+
+  <div id="quiz-section">
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span id="progress-text">Question 1 of 7</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="question-number" id="q-number">Q.01</div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options" id="q-options"></div>
+    </div>
+
+    <div class="nav">
+      <button class="btn btn-ghost" id="btn-back" onclick="goBack()">← Back</button>
+      <button class="btn btn-primary" id="btn-next" onclick="goNext()" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <div id="result-section" class="hidden">
+    <div class="result-card">
+      <div class="result-content">
+        <div class="result-label">You're the</div>
+        <div class="result-name" id="res-name"></div>
+        <p class="result-desc" id="res-desc"></p>
+        <div class="result-traits" id="res-traits"></div>
+        <button class="btn-restart" onclick="restart()">↺ Take Again</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const questions = [
+  {
+    text: "Pick your vibe at a party:",
+    options: [
+      { text: "Center of attention, dancing and hyping everyone up!", scores: { bayc: 3, azuki: 0, doodles: 1, clayno: 0, w3pb: 1, cryptopunks: 0, pudgy: 2 } },
+      { text: "Cool corner, observing with a knowing smile", scores: { bayc: 0, azuki: 3, doodles: 0, clayno: 1, w3pb: 2, cryptopunks: 2, pudgy: 0 } },
+      { text: "Chatting with interesting people about cool ideas", scores: { bayc: 1, azuki: 1, doodles: 3, clayno: 2, w3pb: 1, cryptopunks: 1, pudgy: 2 } },
+      { text: "Talking tech and future stuff with nerds like me", scores: { bayc: 0, azuki: 1, doodles: 0, clayno: 3, w3pb: 3, cryptopunks: 1, pudgy: 0 } },
+    ]
+  },
+  {
+    text: "You're a color, which one?",
+    options: [
+      { text: "Bright electric pink - bold and can't miss me!", scores: { bayc: 3, azuki: 0, doodles: 1, clayno: 1, w3pb: 2, cryptopunks: 0, pudgy: 1 } },
+      { text: "Deep midnight blue - mysterious and timeless", scores: { bayc: 0, azuki: 3, doodles: 0, clayno: 1, w3pb: 1, cryptopunks: 2, pudgy: 0 } },
+      { text: "Rainbow - all colors at once, constantly shifting", scores: { bayc: 1, azuki: 0, doodles: 3, clayno: 3, w3pb: 0, cryptopunks: 0, pudgy: 1 } },
+      { text: "Silver - sleek, futuristic, reflects everything", scores: { bayc: 0, azuki: 1, doodles: 0, clayno: 3, w3pb: 3, cryptopunks: 1, pudgy: 0 } },
+    ]
+  },
+  {
+    text: "Your superpower is:",
+    options: [
+      { text: "Making everyone feel included and pumped", scores: { bayc: 3, azuki: 0, doodles: 2, clayno: 2, w3pb: 1, cryptopunks: 0, pudgy: 3 } },
+      { text: "Reading people and knowing what they're thinking", scores: { bayc: 0, azuki: 3, doodles: 1, clayno: 1, w3pb: 1, cryptopunks: 2, pudgy: 1 } },
+      { text: "Creating magic out of nothing - pure creativity", scores: { bayc: 1, azuki: 1, doodles: 3, clayno: 3, w3pb: 0, cryptopunks: 0, pudgy: 1 } },
+      { text: "Solving impossible problems with logic", scores: { bayc: 0, azuki: 1, doodles: 0, clayno: 2, w3pb: 3, cryptopunks: 2, pudgy: 0 } },
+    ]
+  },
+  {
+    text: "In your friend group, you're the:",
+    options: [
+      { text: "Hype person - making sure everyone's having fun", scores: { bayc: 3, azuki: 0, doodles: 1, clayno: 2, w3pb: 1, cryptopunks: 0, pudgy: 3 } },
+      { text: "The cool one people admire from afar", scores: { bayc: 0, azuki: 3, doodles: 1, clayno: 1, w3pb: 1, cryptopunks: 1, pudgy: 0 } },
+      { text: "Creative wildcard - bringing wild ideas", scores: { bayc: 1, azuki: 0, doodles: 3, clayno: 3, w3pb: 0, cryptopunks: 0, pudgy: 1 } },
+      { text: "Strategist - thinking three steps ahead", scores: { bayc: 0, azuki: 1, doodles: 0, clayno: 2, w3pb: 3, cryptopunks: 1, pudgy: 0 } },
+    ]
+  },
+  {
+    text: "Your ideal weekend is:",
+    options: [
+      { text: "Something spontaneous and wild with friends!", scores: { bayc: 3, azuki: 0, doodles: 2, clayno: 2, w3pb: 1, cryptopunks: 0, pudgy: 2 } },
+      { text: "Quiet time alone doing whatever feels right", scores: { bayc: 0, azuki: 3, doodles: 2, clayno: 1, w3pb: 1, cryptopunks: 2, pudgy: 0 } },
+      { text: "Creating something - art, music, anything!", scores: { bayc: 1, azuki: 1, doodles: 3, clayno: 3, w3pb: 0, cryptopunks: 0, pudgy: 1 } },
+      { text: "Learning something new and geeking out about it", scores: { bayc: 0, azuki: 1, doodles: 0, clayno: 3, w3pb: 3, cryptopunks: 1, pudgy: 0 } },
+    ]
+  },
+  {
+    text: "What's your energy level usually like?",
+    options: [
+      { text: "ALWAYS on - I'm an energizer bunny!", scores: { bayc: 3, azuki: 0, doodles: 1, clayno: 1, w3pb: 1, cryptopunks: 0, pudgy: 1 } },
+      { text: "Calm and collected, quietly powerful", scores: { bayc: 0, azuki: 3, doodles: 0, clayno: 1, w3pb: 2, cryptopunks: 2, pudgy: 0 } },
+      { text: "Creative spurts - intense then chill", scores: { bayc: 1, azuki: 1, doodles: 3, clayno: 2, w3pb: 0, cryptopunks: 0, pudgy: 1 } },
+      { text: "Focused and driven - always working on something", scores: { bayc: 0, azuki: 1, doodles: 0, clayno: 3, w3pb: 3, cryptopunks: 1, pudgy: 0 } },
+    ]
+  },
+  {
+    text: "If you were in a movie, you'd be the character who:",
+    options: [
+      { text: "Saves the day with boldness and humor!", scores: { bayc: 3, azuki: 0, doodles: 1, clayno: 2, w3pb: 1, cryptopunks: 0, pudgy: 2 } },
+      { text: "Has the secret power nobody knows about yet", scores: { bayc: 0, azuki: 3, doodles: 1, clayno: 1, w3pb: 1, cryptopunks: 1, pudgy: 0 } },
+      { text: "Brings everyone together and finds the beauty", scores: { bayc: 1, azuki: 0, doodles: 3, clayno: 3, w3pb: 0, cryptopunks: 0, pudgy: 3 } },
+      { text: "Invents the technology that changes everything", scores: { bayc: 0, azuki: 1, doodles: 0, clayno: 3, w3pb: 3, cryptopunks: 1, pudgy: 0 } },
+    ]
+  }
+];
+
+const results = {
+  bayc: {
+    name: "Bored Ape Yacht Club",
+    desc: "You're all about community, status, and having an absolute blast. You move in circles, know everyone worth knowing, and your energy is magnetic. You were probably the first in your friend group to jump into this space and you wear it like a badge of honor. Community is everything to you.",
+    traits: ["Club energy", "Trendsetter", "Network power", "Loud & proud"]
+  },
+  azuki: {
+    name: "Azuki",
+    desc: "Cool without even trying. Your aesthetic is everything - refined, mysterious, and effortlessly stylish. You have taste that others don't fully understand yet, but they will. You're inspired by manga, street culture, and things that exist just slightly beyond the mainstream. Pure elegance.",
+    traits: ["Anime coded", "Impeccable taste", "Mysteriously cool", "Trend ahead"]
+  },
+  doodles: {
+    name: "Doodles",
+    desc: "You're joyful, creative, and unashamedly colorful. You believe NFTs should be fun, expressive, and accessible to everyone. You have strong vibes, strong art taste, and you'd rather be happy than rich (though both would be nice!). Your collection is your canvas.",
+    traits: ["Colourful soul", "Community first", "Art lover", "Good vibes only"]
+  },
+  clayno: {
+    name: "Claynosaurz",
+    desc: "You're a creative soul who loves things that are handcrafted, tactile, and full of personality. You appreciate art that's different and playful - clay-animated dinos? Absolutely yes! You're probably building something fun right now and your friend group is your main character arc.",
+    traits: ["Playful creator", "Handcrafted vibes", "Solana native", "Community degen"]
+  },
+  w3pb: {
+    name: "Web3 Playboys",
+    desc: "You live for the lifestyle, the alpha, and the opportunity. You're chronically online in the best way - always first to catch the next wave, not afraid to flex, and you move with a crew that matches that energy. Trading, networking, and looking good doing it? That's your whole thing.",
+    traits: ["Always online", "First to alpha", "Flex responsibly", "Lifestyle play"]
+  },
+  cryptopunks: {
+    name: "CryptoPunks",
+    desc: "You were early. Like, genuinely early. You're not impressed by hype and you've seen everything come and go. Punks are the original OG and so are you - stoic, principled, not particularly interested in selling. You're a true maximalist at heart who knows this is the future.",
+    traits: ["Original OG", "No-nonsense", "Stoic holder", "Blockchain purist"]
+  },
+  pudgy: {
+    name: "Pudgy Penguins",
+    desc: "You're wholesomely amazing and genuinely want everyone to make it. You post good vibes, help others in Discord, and believe in the power of cute and community. You're the kind of person who would help a stranger and not expect anything back. Your heart is gold.",
+    traits: ["Wholesome core", "Community builder", "Spreading joy", "Everyone makes it"]
+  }
+};
+
+let current = 0;
+let answers = [];
+let selected = null;
+
+function render() {
+  const q = questions[current];
+  document.getElementById('q-number').textContent = `Q.${String(current+1).padStart(2,'0')}`;
+  document.getElementById('q-text').textContent = q.text;
+  document.getElementById('progress-text').textContent = `Question ${current+1} of ${questions.length}`;
+  const pct = Math.round((current / questions.length) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('btn-back').style.visibility = current === 0 ? 'hidden' : 'visible';
+  document.getElementById('btn-next').textContent = current === questions.length - 1 ? 'See Results ✨' : 'Continue →';
+
+  const opts = document.getElementById('q-options');
+  opts.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option' + (answers[current] === i ? ' selected' : '');
+    btn.innerHTML = `<span class="option-dot"></span><span class="option-label">${opt.text}</span>`;
+    btn.onclick = () => selectOption(i);
+    opts.appendChild(btn);
+  });
+
+  selected = answers[current] !== undefined ? answers[current] : null;
+  document.getElementById('btn-next').disabled = selected === null;
+
+  const card = document.getElementById('question-card');
+  card.style.animation = 'none';
+  card.offsetHeight;
+  card.style.animation = 'slideUp 0.4s ease both';
+}
+
+function selectOption(i) {
+  selected = i;
+  answers[current] = i;
+  document.querySelectorAll('.option').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btn-next').disabled = false;
+}
+
+function goNext() {
+  if (selected === null) return;
+  if (current < questions.length - 1) {
+    current++;
+    render();
+  } else {
+    showResult();
+  }
+}
+
+function goBack() {
+  if (current > 0) {
+    current--;
+    render();
+  }
+}
+
+function showResult() {
+  const scores = { bayc:0, azuki:0, doodles:0, clayno:0, w3pb:0, cryptopunks:0, pudgy:0 };
+  answers.forEach((ans, qi) => {
+    const s = questions[qi].options[ans].scores;
+    for (const k in s) scores[k] += s[k];
+  });
+  const winner = Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
+  const r = results[winner];
+
+  document.getElementById('res-name').textContent = r.name;
+  document.getElementById('res-desc').textContent = r.desc;
+  const traitsEl = document.getElementById('res-traits');
+  traitsEl.innerHTML = '';
+  r.traits.forEach((t, idx) => {
+    const span = document.createElement('span');
+    span.className = `trait trait-${(idx % 4) + 1}`;
+    span.textContent = t;
+    traitsEl.appendChild(span);
+  });
+
+  document.getElementById('quiz-section').classList.add('hidden');
+  document.getElementById('result-section').classList.remove('hidden');
+  document.getElementById('progress-fill').style.width = '100%';
+}
+
+function restart() {
+  current = 0;
+  answers = [];
+  selected = null;
+  document.getElementById('quiz-section').classList.remove('hidden');
+  document.getElementById('result-section').classList.add('hidden');
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
